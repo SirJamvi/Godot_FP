@@ -1,0 +1,319 @@
+[gd_scene format=3 uid="uid://drw127rel3icd"]
+
+[ext_resource type="Script" uid="uid://dts53ioa77wq3" path="res://scripts/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cqnwu0iqoebol" path="res://assets/textures/grass_ground.png" id="2_grass"]
+[ext_resource type="Texture2D" uid="uid://dslbxfvd61sxy" path="res://assets/textures/depot_wall.png" id="3_depot"]
+[ext_resource type="Texture2D" uid="uid://npn34r87h6d8" path="res://assets/textures/ice_box_texture.png" id="4_icebox"]
+[ext_resource type="Texture2D" uid="uid://d01cid8lrnsjy" path="res://assets/textures/adin_crystal_logo.png" id="5_logo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_menu"]
+sky_top_color = Color(0.22, 0.58, 0.92, 1)
+sky_horizon_color = Color(0.7, 0.88, 0.98, 1)
+ground_bottom_color = Color(0.2, 0.4, 0.2, 1)
+ground_horizon_color = Color(0.6, 0.8, 0.65, 1)
+
+[sub_resource type="Sky" id="Sky_menu"]
+sky_material = SubResource("SkyMat_menu")
+
+[sub_resource type="Environment" id="Env_menu"]
+background_mode = 2
+sky = SubResource("Sky_menu")
+ambient_light_source = 3
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_grass"]
+albedo_texture = ExtResource("2_grass")
+uv1_scale = Vector3(12, 12, 12)
+
+[sub_resource type="PlaneMesh" id="Mesh_ground"]
+material = SubResource("Mat_grass")
+size = Vector2(60, 60)
+
+[sub_resource type="StandardMaterial3D" id="Mat_depot"]
+albedo_texture = ExtResource("3_depot")
+
+[sub_resource type="BoxMesh" id="Mesh_depot"]
+material = SubResource("Mat_depot")
+size = Vector3(10, 5.5, 8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_depot_logo"]
+albedo_texture = ExtResource("5_logo")
+
+[sub_resource type="QuadMesh" id="Mesh_depot_logo"]
+material = SubResource("Mat_depot_logo")
+size = Vector2(6.4, 4.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_icebox"]
+albedo_texture = ExtResource("4_icebox")
+
+[sub_resource type="BoxMesh" id="Mesh_icebox"]
+material = SubResource("Mat_icebox")
+size = Vector3(2.2, 2, 2.2)
+
+[sub_resource type="StyleBoxFlat" id="Style_card"]
+content_margin_left = 26.0
+content_margin_top = 24.0
+content_margin_right = 26.0
+content_margin_bottom = 24.0
+bg_color = Color(0.05, 0.14, 0.25, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.32, 0.84, 1, 0.85)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="Style_logo_badge"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 0.98)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="Style_play"]
+bg_color = Color(0.12, 0.66, 0.36, 1)
+border_width_bottom = 4
+border_color = Color(0.06, 0.38, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_play_hover"]
+bg_color = Color(0.16, 0.78, 0.44, 1)
+border_width_bottom = 4
+border_color = Color(0.06, 0.38, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_btn"]
+bg_color = Color(0.12, 0.46, 0.8, 1)
+border_width_bottom = 4
+border_color = Color(0.06, 0.24, 0.46, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_btn_hover"]
+bg_color = Color(0.18, 0.56, 0.94, 1)
+border_width_bottom = 4
+border_color = Color(0.06, 0.24, 0.46, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_exit"]
+bg_color = Color(0.75, 0.18, 0.22, 1)
+border_width_bottom = 4
+border_color = Color(0.45, 0.08, 0.1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_exit_hover"]
+bg_color = Color(0.88, 0.24, 0.28, 1)
+border_width_bottom = 4
+border_color = Color(0.45, 0.08, 0.1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="MainMenu" type="Control" unique_id=1031125852]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="MenuBackdrop3D" type="Node3D" parent="." unique_id=1750362887]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="MenuBackdrop3D" unique_id=983242898]
+environment = SubResource("Env_menu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MenuBackdrop3D" unique_id=1922927816]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 12, 0)
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="MenuBackdrop3D" unique_id=1544291673]
+mesh = SubResource("Mesh_ground")
+
+[node name="DepotModel" type="MeshInstance3D" parent="MenuBackdrop3D" unique_id=1616498667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -2)
+mesh = SubResource("Mesh_depot")
+
+[node name="DepotLogoBoard" type="MeshInstance3D" parent="MenuBackdrop3D/DepotModel" unique_id=620230410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 4.08)
+mesh = SubResource("Mesh_depot_logo")
+
+[node name="IceCrate1" type="MeshInstance3D" parent="MenuBackdrop3D" unique_id=575452139]
+transform = Transform3D(0.95, 0, 0.31, 0, 1, 0, -0.31, 0, 0.95, -5.5, 1, 3.5)
+mesh = SubResource("Mesh_icebox")
+
+[node name="IceCrate2" type="MeshInstance3D" parent="MenuBackdrop3D" unique_id=865384866]
+transform = Transform3D(0.9, 0, -0.43, 0, 1, 0, 0.43, 0, 0.9, 5.2, 1, 3.8)
+mesh = SubResource("Mesh_icebox")
+
+[node name="CameraPivot" type="Node3D" parent="MenuBackdrop3D" unique_id=388918958]
+
+[node name="Camera3D" type="Camera3D" parent="MenuBackdrop3D/CameraPivot" unique_id=1810726860]
+transform = Transform3D(1, 0, 0, 0, 0.927184, 0.374607, 0, -0.374607, 0.927184, 0, 7.5, 16.5)
+
+[node name="CenterCard" type="PanelContainer" parent="." unique_id=165249584]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -295.0
+offset_right = 250.0
+offset_bottom = 295.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_card")
+
+[node name="VBox" type="VBoxContainer" parent="CenterCard" unique_id=1008126494]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="LogoBadge" type="PanelContainer" parent="CenterCard/VBox" unique_id=1038330442]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("Style_logo_badge")
+
+[node name="LogoTex" type="TextureRect" parent="CenterCard/VBox/LogoBadge" unique_id=24333812]
+custom_minimum_size = Vector2(240, 118)
+layout_mode = 2
+texture = ExtResource("5_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="CenterCard/VBox" unique_id=935428053]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "ADIN CRYSTAL EXPRESS 3D"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterCard/VBox" unique_id=998272761]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.95, 1, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "Antar Es Kristal Cepat Sebelum Mencair!"
+horizontal_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="CenterCard/VBox" unique_id=1180499069]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "Skor Tertinggi: 0"
+horizontal_alignment = 1
+
+[node name="PlayBtn" type="Button" parent="CenterCard/VBox" unique_id=351116999]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_play")
+theme_override_styles/hover = SubResource("Style_play_hover")
+text = "PLAY"
+
+[node name="TutorialBtn" type="Button" parent="CenterCard/VBox" unique_id=2132454499]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_btn")
+theme_override_styles/hover = SubResource("Style_btn_hover")
+text = "TUTORIAL"
+
+[node name="MuteBtn" type="Button" parent="CenterCard/VBox" unique_id=1744775083]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Style_btn")
+theme_override_styles/hover = SubResource("Style_btn_hover")
+text = "Suara: NYALA"
+
+[node name="ExitBtn" type="Button" parent="CenterCard/VBox" unique_id=917560411]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_exit")
+theme_override_styles/hover = SubResource("Style_exit_hover")
+text = "EXIT"
+
+[node name="TutorialModal" type="ColorRect" parent="." unique_id=822841330]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.05, 0.1, 0.82)
+
+[node name="Panel" type="PanelContainer" parent="TutorialModal" unique_id=1561140321]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -225.0
+offset_right = 330.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_card")
+
+[node name="VBox" type="VBoxContainer" parent="TutorialModal/Panel" unique_id=815314385]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="TutorialModal/Panel/VBox" unique_id=345292481]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "PANDUAN DRIVER ES KRISTAL"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="TutorialModal/Panel/VBox" unique_id=272167397]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 18
+text = "KONTROL:
+• W / S atau Panah Atas/Bawah : Gas & Mundur
+• A / D atau Panah Kiri/Kanan : Belok Motor Box
+• SPACE / SHIFT : Nitro Boost (Ngebut)
+• ESC / P : Pause Game
+
+MISI & RINTANGAN:
+1. Ambil 3 karung es di DEPOT ADIN CRYSTAL (Titik A).
+2. Ikuti GARIS RUTE GPS di jalan, panah motor & GPS Radar Minimap (kanan bawah)!
+3. Es terus menyusut di jalan — makin jauh & cepat makin besar bonus skornya.
+4. WASPADA KURIR RIVAL (ungu)! Mereka ikut balapan merebut pesanan pelanggan!
+5. Hindari LALU LINTAS RAMAI & ANJING PENJAGA di kota yang luas!"
+autowrap_mode = 3
+
+[node name="CloseBtn" type="Button" parent="TutorialModal/Panel/VBox" unique_id=47153411]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_btn")
+text = "TUTUP"

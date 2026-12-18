@@ -1,0 +1,113 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/rival_courier.gd" id="1_script"]
+[ext_resource type="Script" path="res://addons/spatial_audio_extended/spatial_audio_player_3d.gd" id="2_spatial"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_engine_loop.wav" id="3_engine"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_body"]
+size = Vector3(1.1, 1.4, 2.3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_chassis"]
+albedo_color = Color(0.55, 0.12, 0.72, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="Mesh_chassis"]
+material = SubResource("Mat_chassis")
+size = Vector3(0.55, 0.45, 1.75)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wheel"]
+albedo_color = Color(0.1, 0.1, 0.12, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_wheel"]
+material = SubResource("Mat_wheel")
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.22
+radial_segments = 14
+
+[sub_resource type="StandardMaterial3D" id="Mat_jacket"]
+albedo_color = Color(0.18, 0.18, 0.22, 1)
+
+[sub_resource type="CapsuleMesh" id="Mesh_driver"]
+material = SubResource("Mat_jacket")
+radius = 0.22
+height = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_helmet"]
+albedo_color = Color(0.95, 0.2, 0.32, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_helmet"]
+material = SubResource("Mat_helmet")
+radius = 0.21
+height = 0.42
+
+[sub_resource type="StandardMaterial3D" id="Mat_rival_box"]
+albedo_color = Color(0.82, 0.15, 0.45, 1)
+emission_enabled = true
+emission = Color(0.45, 0.05, 0.25, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_rival_box"]
+material = SubResource("Mat_rival_box")
+size = Vector3(0.86, 0.72, 0.88)
+
+[sub_resource type="BoxShape3D" id="BoxShape_hit"]
+size = Vector3(1.5, 1.5, 2.5)
+
+[node name="RivalCourier" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape_body")
+
+[node name="BodyPivot" type="Node3D" parent="."]
+
+[node name="Chassis" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("Mesh_chassis")
+
+[node name="FrontWheel" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.34, -0.78)
+mesh = SubResource("Mesh_wheel")
+
+[node name="RearWheel" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.34, 0.76)
+mesh = SubResource("Mesh_wheel")
+
+[node name="DriverTorso" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, -0.15)
+mesh = SubResource("Mesh_driver")
+
+[node name="DriverHelmet" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, -0.18)
+mesh = SubResource("Mesh_helmet")
+
+[node name="RivalBox" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0.65)
+mesh = SubResource("Mesh_rival_box")
+
+[node name="RivalLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+text = "KURIR RIVAL"
+font_size = 44
+modulate = Color(1, 0.35, 0.85, 1)
+outline_size = 12
+
+[node name="HitArea" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape_hit")
+
+[node name="RivalAudio3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+stream = ExtResource("3_engine")
+unit_size = 3.5
+max_db = -12.0
+max_distance = 20.0
+script = ExtResource("2_spatial")

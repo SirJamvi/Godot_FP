@@ -1,0 +1,87 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/traffic_vehicle.gd" id="1_script"]
+[ext_resource type="Script" path="res://addons/spatial_audio_extended/spatial_audio_player_3d.gd" id="2_spatial"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_engine_loop.wav" id="3_engine"]
+
+[sub_resource type="BoxMesh" id="Mesh_chassis"]
+size = Vector3(2.0, 0.8, 4.2)
+
+[sub_resource type="BoxMesh" id="Mesh_cabin"]
+size = Vector3(1.8, 0.75, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wheel"]
+albedo_color = Color(0.1, 0.1, 0.12, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_wheel"]
+material = SubResource("Mat_wheel")
+top_radius = 0.38
+bottom_radius = 0.38
+height = 0.28
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="Mat_headlight"]
+shading_mode = 0
+albedo_color = Color(1.0, 0.96, 0.65, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_light"]
+material = SubResource("Mat_headlight")
+size = Vector3(0.35, 0.2, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape_hit"]
+size = Vector3(2.15, 1.5, 4.35)
+
+[node name="TrafficVehicle" type="PathFollow3D"]
+rotation_mode = 4
+loop = true
+script = ExtResource("1_script")
+
+[node name="VehicleRoot" type="Node3D" parent="."]
+
+[node name="Chassis" type="MeshInstance3D" parent="VehicleRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("Mesh_chassis")
+
+[node name="Cabin" type="MeshInstance3D" parent="VehicleRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.15)
+mesh = SubResource("Mesh_cabin")
+
+[node name="WheelFL" type="MeshInstance3D" parent="VehicleRoot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -1.0, 0.38, -1.3)
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelFR" type="MeshInstance3D" parent="VehicleRoot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.0, 0.38, -1.3)
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelBL" type="MeshInstance3D" parent="VehicleRoot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -1.0, 0.38, 1.3)
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelBR" type="MeshInstance3D" parent="VehicleRoot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.0, 0.38, 1.3)
+mesh = SubResource("Mesh_wheel")
+
+[node name="HeadlightL" type="MeshInstance3D" parent="VehicleRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.65, -2.1)
+mesh = SubResource("Mesh_light")
+
+[node name="HeadlightR" type="MeshInstance3D" parent="VehicleRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.65, -2.1)
+mesh = SubResource("Mesh_light")
+
+[node name="HitArea" type="Area3D" parent="VehicleRoot"]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleRoot/HitArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("BoxShape_hit")
+
+[node name="TrafficAudio3D" type="AudioStreamPlayer3D" parent="VehicleRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+stream = ExtResource("3_engine")
+unit_size = 3.0
+max_db = -14.0
+max_distance = 18.0
+script = ExtResource("2_spatial")

@@ -1,0 +1,160 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/depot_boss.gd" id="1_script"]
+[ext_resource type="Script" path="res://addons/spatial_audio_extended/spatial_audio_player_3d.gd" id="2_spatial"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_boss_angry.wav" id="3_angry"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_suit"]
+albedo_color = Color(0.12, 0.18, 0.32, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_torso"]
+material = SubResource("Mat_suit")
+size = Vector3(0.95, 1.1, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tie"]
+albedo_color = Color(0.88, 0.14, 0.16, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_tie"]
+material = SubResource("Mat_tie")
+size = Vector3(0.16, 0.65, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_leg"]
+material = SubResource("Mat_suit")
+size = Vector3(0.32, 0.8, 0.34)
+
+[sub_resource type="BoxMesh" id="Mesh_arm"]
+material = SubResource("Mat_suit")
+size = Vector3(0.24, 0.78, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="Mat_head"]
+albedo_color = Color(0.95, 0.78, 0.65, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_head"]
+material = SubResource("Mat_head")
+radius = 0.42
+height = 0.84
+
+[sub_resource type="StandardMaterial3D" id="Mat_black"]
+albedo_color = Color(0.08, 0.08, 0.1, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_eye"]
+material = SubResource("Mat_black")
+radius = 0.06
+height = 0.12
+
+[sub_resource type="BoxMesh" id="Mesh_brow"]
+material = SubResource("Mat_black")
+size = Vector3(0.18, 0.05, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="Mat_mouth"]
+albedo_color = Color(0.32, 0.04, 0.06, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_mouth"]
+material = SubResource("Mat_mouth")
+size = Vector3(0.26, 0.18, 0.08)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleMat_steam"]
+direction = Vector3(0, 1, 0)
+spread = 45.0
+initial_velocity_min = 2.5
+initial_velocity_max = 4.5
+gravity = Vector3(0, 1.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_steam"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.78)
+
+[sub_resource type="SphereMesh" id="Mesh_steam"]
+material = SubResource("Mat_steam")
+radius = 0.14
+height = 0.28
+
+[node name="DepotBoss" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="BodyRoot" type="Node3D" parent="."]
+
+[node name="LegL" type="MeshInstance3D" parent="BodyRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.4, 0)
+mesh = SubResource("Mesh_leg")
+
+[node name="LegR" type="MeshInstance3D" parent="BodyRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.4, 0)
+mesh = SubResource("Mesh_leg")
+
+[node name="Torso" type="MeshInstance3D" parent="BodyRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+mesh = SubResource("Mesh_torso")
+
+[node name="Tie" type="MeshInstance3D" parent="BodyRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, -0.29)
+mesh = SubResource("Mesh_tie")
+
+[node name="ArmL" type="Node3D" parent="BodyRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.78, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BodyRoot/ArmL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("Mesh_arm")
+
+[node name="ArmR" type="Node3D" parent="BodyRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.78, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="BodyRoot/ArmR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("Mesh_arm")
+
+[node name="HeadPivot" type="Node3D" parent="BodyRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 0)
+
+[node name="HeadMesh" type="MeshInstance3D" parent="BodyRoot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="EyeL" type="MeshInstance3D" parent="BodyRoot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.4, -0.38)
+mesh = SubResource("Mesh_eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="BodyRoot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.4, -0.38)
+mesh = SubResource("Mesh_eye")
+
+[node name="BrowsAngry" type="Node3D" parent="BodyRoot/HeadPivot"]
+visible = false
+
+[node name="BrowL" type="MeshInstance3D" parent="BodyRoot/HeadPivot/BrowsAngry"]
+transform = Transform3D(0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 0, 0, 1, -0.14, 0.51, -0.39)
+mesh = SubResource("Mesh_brow")
+
+[node name="BrowR" type="MeshInstance3D" parent="BodyRoot/HeadPivot/BrowsAngry"]
+transform = Transform3D(0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0, 0, 1, 0.14, 0.51, -0.39)
+mesh = SubResource("Mesh_brow")
+
+[node name="MouthShout" type="MeshInstance3D" parent="BodyRoot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, -0.4)
+visible = false
+mesh = SubResource("Mesh_mouth")
+
+[node name="SteamParticles" type="GPUParticles3D" parent="BodyRoot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+emitting = false
+amount = 22
+lifetime = 0.65
+process_material = SubResource("ParticleMat_steam")
+draw_pass_1 = SubResource("Mesh_steam")
+
+[node name="SpeechLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.15, 0)
+billboard = 1
+text = "BOS ADIN CRYSTAL"
+font_size = 40
+outline_size = 14
+
+[node name="BossAudio3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+stream = ExtResource("3_angry")
+unit_size = 8.0
+max_db = 0.0
+max_distance = 36.0
+script = ExtResource("2_spatial")

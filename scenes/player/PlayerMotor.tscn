@@ -1,0 +1,297 @@
+[gd_scene load_steps=34 format=3]
+
+[ext_resource type="Script" path="res://scripts/player_motor.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/ice_box_texture.png" id="2_icebox"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_engine_loop.wav" id="3_engine"]
+[ext_resource type="Texture2D" path="res://assets/textures/adin_crystal_logo.png" id="4_logo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.1, 1.4, 2.3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_chassis"]
+albedo_color = Color(0.88, 0.16, 0.18, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="Mesh_chassis"]
+material = SubResource("Mat_chassis")
+size = Vector3(0.55, 0.45, 1.75)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wheel"]
+albedo_color = Color(0.12, 0.13, 0.15, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="Mesh_wheel"]
+material = SubResource("Mat_wheel")
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.22
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="Mat_jacket"]
+albedo_color = Color(0.12, 0.45, 0.88, 1)
+
+[sub_resource type="CapsuleMesh" id="Mesh_driver"]
+material = SubResource("Mat_jacket")
+radius = 0.22
+height = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_helmet"]
+albedo_color = Color(0.95, 0.97, 1.0, 1)
+roughness = 0.2
+
+[sub_resource type="SphereMesh" id="Mesh_helmet"]
+material = SubResource("Mat_helmet")
+radius = 0.21
+height = 0.42
+
+[sub_resource type="StandardMaterial3D" id="Mat_icebox"]
+albedo_texture = ExtResource("2_icebox")
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="Mesh_icebox"]
+material = SubResource("Mat_icebox")
+size = Vector3(0.86, 0.72, 0.88)
+
+[sub_resource type="StandardMaterial3D" id="Mat_logo_decal"]
+albedo_texture = ExtResource("4_logo")
+roughness = 0.25
+
+[sub_resource type="QuadMesh" id="Mesh_logo_decal"]
+material = SubResource("Mat_logo_decal")
+size = Vector2(0.76, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_icecube"]
+transparency = 1
+albedo_color = Color(0.68, 0.94, 1.0, 0.82)
+roughness = 0.08
+metallic = 0.1
+emission_enabled = true
+emission = Color(0.25, 0.7, 0.95, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="BoxMesh" id="Mesh_icecube"]
+material = SubResource("Mat_icecube")
+size = Vector3(0.24, 0.28, 0.24)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleMat_melt"]
+direction = Vector3(0, -1, 0)
+spread = 25.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.5
+gravity = Vector3(0, -6, 0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_drop"]
+albedo_color = Color(0.45, 0.88, 1.0, 0.9)
+emission_enabled = true
+emission = Color(0.3, 0.8, 1.0, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_drop"]
+material = SubResource("Mat_drop")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="Mat_arrow"]
+shading_mode = 0
+albedo_color = Color(1.0, 0.85, 0.12, 1)
+
+[sub_resource type="PrismMesh" id="Mesh_arrow"]
+material = SubResource("Mat_arrow")
+size = Vector3(0.6, 0.85, 0.22)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleMat_mud"]
+direction = Vector3(0, 0.8, 1)
+spread = 32.0
+initial_velocity_min = 3.5
+initial_velocity_max = 6.5
+gravity = Vector3(0, -15, 0)
+scale_min = 0.7
+scale_max = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_mud"]
+albedo_color = Color(0.34, 0.21, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="SphereMesh" id="Mesh_mud"]
+material = SubResource("Mat_mud")
+radius = 0.08
+height = 0.16
+
+[sub_resource type="StandardMaterial3D" id="Mat_exhaust"]
+albedo_color = Color(0.28, 0.3, 0.34, 1)
+metallic = 0.7
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="Mesh_exhaust"]
+material = SubResource("Mat_exhaust")
+top_radius = 0.07
+bottom_radius = 0.08
+height = 0.36
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="Mat_nos_outer"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.38, 0.04, 0.88)
+
+[sub_resource type="CylinderMesh" id="Mesh_nos_outer"]
+material = SubResource("Mat_nos_outer")
+top_radius = 0.02
+bottom_radius = 0.21
+height = 1.25
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="Mat_nos_inner"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.95, 0.55, 0.96)
+
+[sub_resource type="CylinderMesh" id="Mesh_nos_inner"]
+material = SubResource("Mat_nos_inner")
+top_radius = 0.01
+bottom_radius = 0.1
+height = 0.82
+radial_segments = 10
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleMat_nos"]
+direction = Vector3(0, 0.15, 1)
+spread = 18.0
+initial_velocity_min = 6.0
+initial_velocity_max = 11.0
+gravity = Vector3(0, 2.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_nos_spark"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.16, 1)
+
+[sub_resource type="SphereMesh" id="Mesh_nos_spark"]
+material = SubResource("Mat_nos_spark")
+radius = 0.07
+height = 0.14
+
+[node name="PlayerMotor" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="BodyPivot" type="Node3D" parent="."]
+
+[node name="Chassis" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("Mesh_chassis")
+
+[node name="FrontWheel" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.34, -0.78)
+mesh = SubResource("Mesh_wheel")
+
+[node name="RearWheel" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.34, 0.76)
+mesh = SubResource("Mesh_wheel")
+
+[node name="DriverTorso" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, -0.15)
+mesh = SubResource("Mesh_driver")
+
+[node name="DriverHelmet" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, -0.18)
+mesh = SubResource("Mesh_helmet")
+
+[node name="IceBox" type="MeshInstance3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0.65)
+mesh = SubResource("Mesh_icebox")
+
+[node name="LogoDecalBack" type="MeshInstance3D" parent="BodyPivot/IceBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.45)
+mesh = SubResource("Mesh_logo_decal")
+
+[node name="LogoDecalRight" type="MeshInstance3D" parent="BodyPivot/IceBox"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.44, 0, 0)
+mesh = SubResource("Mesh_logo_decal")
+
+[node name="LogoDecalLeft" type="MeshInstance3D" parent="BodyPivot/IceBox"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.44, 0, 0)
+mesh = SubResource("Mesh_logo_decal")
+
+[node name="IceCube1" type="MeshInstance3D" parent="BodyPivot/IceBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.48, 0)
+mesh = SubResource("Mesh_icecube")
+
+[node name="IceCube2" type="MeshInstance3D" parent="BodyPivot/IceBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("Mesh_icecube")
+
+[node name="IceCube3" type="MeshInstance3D" parent="BodyPivot/IceBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.48, 0)
+mesh = SubResource("Mesh_icecube")
+
+[node name="MeltParticles" type="GPUParticles3D" parent="BodyPivot/IceBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+emitting = false
+amount = 10
+lifetime = 0.55
+process_material = SubResource("ParticleMat_melt")
+draw_pass_1 = SubResource("Mesh_drop")
+
+[node name="MudParticles" type="GPUParticles3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.95)
+emitting = false
+amount = 26
+lifetime = 0.48
+process_material = SubResource("ParticleMat_mud")
+draw_pass_1 = SubResource("Mesh_mud")
+
+[node name="NosExhaust" type="Node3D" parent="BodyPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.96)
+
+[node name="ExhaustPipe" type="MeshInstance3D" parent="BodyPivot/NosExhaust"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("Mesh_exhaust")
+
+[node name="NosFlameOuter" type="MeshInstance3D" parent="BodyPivot/NosExhaust"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.72)
+visible = false
+mesh = SubResource("Mesh_nos_outer")
+
+[node name="NosFlameInner" type="MeshInstance3D" parent="BodyPivot/NosExhaust"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.52)
+visible = false
+mesh = SubResource("Mesh_nos_inner")
+
+[node name="NosFireParticles" type="GPUParticles3D" parent="BodyPivot/NosExhaust"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.25)
+emitting = false
+amount = 30
+lifetime = 0.34
+process_material = SubResource("ParticleMat_nos")
+draw_pass_1 = SubResource("Mesh_nos_spark")
+
+[node name="NosLight" type="OmniLight3D" parent="BodyPivot/NosExhaust"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.65)
+visible = false
+light_color = Color(1, 0.52, 0.12, 1)
+light_energy = 2.4
+omni_range = 6.5
+
+[node name="DeliveryArrow" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+
+[node name="ArrowMesh" type="MeshInstance3D" parent="DeliveryArrow"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
+mesh = SubResource("Mesh_arrow")
+
+[node name="CameraRig" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.898794, 0.438371, 0, -0.438371, 0.898794, 0, 4.9, 7.6)
+fov = 68.0
+far = 420.0
+
+[node name="AudioListener3D" type="AudioListener3D" parent="CameraRig/Camera3D"]
+current = true
+
+[node name="EngineAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_engine")
+volume_db = -14.0
